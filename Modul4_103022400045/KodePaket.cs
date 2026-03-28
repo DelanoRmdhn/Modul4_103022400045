@@ -4,14 +4,14 @@ using System.Text;
 
 namespace Modul4_103022400045
 {
-    internal class KodePaket
+    class KodePaket
     {
-        string[] namaPaket = { "Basic", "Standard", "Premium", "Unlimited", "Gaming", "Streaming", 
+        public string[] namaPaket = { "Basic", "Standard", "Premium", "Unlimited", "Gaming", "Streaming",
                                 "Family", "Business", "Student", "Traveler"  };
 
-        string[] kodePaket = { "P201", "P202", "P203", "P204", "P205", "P206", "P207", "P208", "P209" , "P210" };
+        public string[] kodePaket = { "P201", "P202", "P203", "P204", "P205", "P206", "P207", "P208", "P209", "P210" };
 
-        string getKodePaket(string nama)
+        public string getKodePaket(string nama)
         {
             for (int i = 0; i < namaPaket.Length; i++)
             {
