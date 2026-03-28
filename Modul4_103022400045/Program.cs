@@ -20,13 +20,14 @@ class Program
         Console.WriteLine(kp.getKodePaket("Traveler"));
 
 
-        Console.WriteLine("\n=== Mesin Kopi ===");  
+        Console.WriteLine("\n=== Mesin Kopi ===");
         MesinKopi mk = new MesinKopi();
-        mk.PowerOn();
-        mk.StartBrew();
-        mk.FinishBrew();
-        mk.StartMaintenance();
-        mk.FinishMaintenance();
-        mk.PowerOff();  
+        mk.ChangeState(MesinKopi.State.STANDBY);
+        mk.ChangeState(MesinKopi.State.BREWING);
+        mk.ChangeState(MesinKopi.State.STANDBY);
+        mk.ChangeState(MesinKopi.State.MAINTENANCE);
+        mk.ChangeState(MesinKopi.State.STANDBY);
+        mk.ChangeState(MesinKopi.State.OFF);
+
     }
 }

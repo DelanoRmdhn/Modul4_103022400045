@@ -1,69 +1,59 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Modul4_103022400045
+class MesinKopi
 {
-    class MesinKopi
+    public enum State
     {
-        public string state;
+        OFF,
+        STANDBY,
+        BREWING,
+        MAINTENANCE
+    }
 
-        public MesinKopi()
+    public State state;
+
+    public MesinKopi()
+    {
+        state = State.OFF;
+    }
+
+    public void ChangeState(State newState)
+    {
+        if (state == State.OFF && newState == State.STANDBY)
         {
-            state = "OFF";
+            Console.WriteLine("OFF -> STANDBY");
+            Console.WriteLine("Mesin Off berubah menjadi Standby\n");
+            state = newState;
         }
-
-        public void PowerOn()
+        else if (state == State.STANDBY && newState == State.BREWING)
         {
-            if (state == "OFF")
-            {
-                Console.WriteLine("Mesin Standby");
-                state = "STANDBY";
-            }
-
+            Console.WriteLine("STANDBY -> BREWING");
+            Console.WriteLine("Mesin Standby berubah menjadi Brewing\n");
+            state = newState;
         }
-
-        public void StartBrew()
+        else if (state == State.BREWING && newState == State.STANDBY)
         {
-            if (state == "STANDBY")
-            {
-                Console.WriteLine("Mesin Standby berubah menjadi Brewing");
-                state = "BREWING";
-            }
+            Console.WriteLine("BREWING -> STANDBY");
+            Console.WriteLine("Mesin Brewing berubah menjadi Standby\n");
+            state = newState;
         }
-
-        public void FinishBrew()
+        else if (state == State.STANDBY && newState == State.MAINTENANCE)
         {
-            if (state == "BREWING")
-            {
-                Console.WriteLine("Mesin Brewing berubah menjadi Standby");
-                state = "STANDBY";
-            }
+            Console.WriteLine("STANDBY -> MAINTENANCE");
+            Console.WriteLine("Mesin Standby berubah menjadi Maintenance\n");
+            state = newState;
         }
-
-        public void StartMaintenance() { 
-            if (state == "STANDBY")
-            {
-                Console.WriteLine("Mesin Standby berubah menjadi Maintenance");
-                state = "MAINTENANCE";
-            }
+        else if (state == State.MAINTENANCE && newState == State.STANDBY)
+        {
+            Console.WriteLine("MAINTENANCE -> STANDBY");
+            Console.WriteLine("Mesin Maintenance berubah menjadi Standby\n");
+            state = newState;
         }
-
-        public void FinishMaintenance() { 
-            if (state == "MAINTENANCE")
-            {
-                Console.WriteLine("Mesin Maintenance berubah menjadi Standby");
-                state = "STANDBY";
-            }
+        else if (state == State.STANDBY && newState == State.OFF)
+        {
+            Console.WriteLine("STANDBY -> OFF");
+            Console.WriteLine("Mesin Standby berubah menjadi Off\n");
+            state = newState;
         }
-
-        public void PowerOff() { 
-            if (state == "STANDBY")
-            {
-                Console.WriteLine("Mesin Standby berubah menjadi OFF");
-                state = "OFF";
-            }
-        }
-
     }
 }
